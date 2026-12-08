@@ -34,38 +34,49 @@ export const nav = [
 
 export type ServiceIcon = "roof" | "renovation" | "flashing" | "gutter";
 
-export const services: { title: string; short: string; text: string; icon: ServiceIcon }[] = [
+export const services: { title: string; short: string; text: string; points: string[]; icon: ServiceIcon }[] = [
   {
     title: "Stogų dengimas",
     short: "Čerpės, skarda, bituminės dangos",
-    text: "Naujų stogų dengimas čerpėmis, skarda ir bituminėmis dangomis – nuo konstrukcijos iki kraigo.",
+    text: "Naujo stogo įrengimas nuo grebėstų iki kraigo.",
+    points: ["Čerpių, skardos ir bituminės dangos", "Grebėstai, plėvelės, vėdinimas", "Kraigas, slėniai, sandūros"],
     icon: "roof",
   },
   {
     title: "Stogų renovacija",
     short: "Dangos keitimas ir šiltinimas",
-    text: "Senos dangos keitimas, šiltinimas ir konstrukcijų sutvirtinimas.",
+    text: "Seną stogą pakeičiame nauju be netikėtumų sąmatoje.",
+    points: ["Senos dangos demontavimas", "Šiltinimas ir garo izoliacija", "Konstrukcijų patikra ir sutvirtinimas"],
     icon: "renovation",
   },
   {
     title: "Skardinimo darbai",
     short: "Kraigai, vėjalentės, parapetai",
-    text: "Kraigų, vėjalenčių, parapetų ir palangių skardinimas pagal matmenis.",
+    text: "Skardos detales lenkiame pagal jūsų stogo matmenis.",
+    points: ["Kraigai, vėjalentės, karnizai", "Parapetai ir palangės", "Kaminų apskardinimas"],
     icon: "flashing",
   },
   {
     title: "Lietaus nuvedimo sistemos",
     short: "Latakai ir lietvamzdžiai",
-    text: "Latakų ir lietvamzdžių montavimas, apsaugantis fasadą ir pamatus.",
+    text: "Vanduo nuo stogo nubėga ten, kur reikia, o ne ant fasado.",
+    points: ["Latakai ir lietvamzdžiai", "Laikikliai, kampai, sujungimai", "Esamų sistemų remontas"],
     icon: "gutter",
   },
 ];
 
 export const steps = [
-  { title: "Užklausa", text: "Paskambinkite arba užpildykite formą – aptarsime objektą ir darbus." },
-  { title: "Apžiūra ir sąmata", text: "Atvykstame į objektą, įvertiname būklę ir pateikiame aiškią sąmatą su terminais." },
-  { title: "Darbai", text: "Dirbame su patikrintomis medžiagomis, laikomės terminų ir paliekame tvarką." },
+  { title: "Skambutis", text: "Paskambinate ir papasakojate apie stogą – sutariame laiką apžiūrai." },
+  { title: "Apžiūra ir sąmata", text: "Atvažiuojame, išmatuojame stogą ir pateikiame sąmatą su darbų terminais." },
+  { title: "Darbai", text: "Dirba mūsų pačių komanda. Darbus atliekame sutartu laiku ir paliekame tvarką." },
   { title: "Garantija", text: "Atliktiems darbams suteikiame garantiją ir liekame pasiekiami po darbų." },
+];
+
+export const reasons = [
+  { title: "Sava komanda", text: "Visus darbus – nuo konstrukcijų iki latakų – atliekame patys, be subrangovų." },
+  { title: "Aiški sąmata", text: "Prieš pradedant darbus žinote kainą ir terminus." },
+  { title: "Garantija", text: "Už atliktus darbus atsakome ir po jų – skambinkite tuo pačiu numeriu." },
+  { title: "Vietiniai", text: "Esame Gargžduose ir dirbame visoje Vakarų Lietuvoje." },
 ];
 
 // Nuotraukos – /public/img (Unsplash licencija). Pakeiskite tikromis projektų nuotraukomis.

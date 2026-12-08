@@ -16,10 +16,10 @@ export default function Hero() {
       />
       <div className="wrap hero-inner">
         <div className="hero-text">
-          <p className="hero-kicker">UAB „Farmveta“ · Gargždai</p>
-          <h1>Stogų dengimas, kuriuo galite pasitikėti</h1>
+          <p className="hero-kicker">Stogų dengimas · Gargždai</p>
+          <h1>Stogai, kurie atlaiko pajūrio orus</h1>
           <p className="hero-lead">
-            Stogų dengimas, renovacija, skardinimo darbai ir lietaus nuvedimo sistemos visoje Vakarų Lietuvoje.
+            Dengiame naujus stogus, keičiame senas dangas, skardiname ir montuojame latakus. Gargždai, Klaipėda ir visa Vakarų Lietuva.
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary btn-lg btn-call" href={site.phoneHref}>

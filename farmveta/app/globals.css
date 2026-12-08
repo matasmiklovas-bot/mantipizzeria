@@ -308,6 +308,31 @@
     .svc-grid .svc-item:hover .icon, .svc-grid .svc-item:focus-within .icon { background: var(--orange); color: var(--ink); }
   }
 
+  .svc-points { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 7px; font-size: 14px; color: #4a453e; }
+  .svc-points li { display: flex; gap: 9px; line-height: 1.4; }
+  .svc-points li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 7px; background: var(--orange); transform: rotate(45deg); }
+  .svc-card .svc-long { color: var(--ink); font-size: 15px; }
+
+  /* ---------- Kodėl Farmveta (tamsus akcentas) ---------- */
+  .reasons { background: var(--ink); color: #fff; padding: 88px 0; position: relative; overflow: hidden; }
+  .reasons::before {
+    content: ""; position: absolute; right: -80px; top: -60px; width: 360px; height: 300px; opacity: 0.06;
+    background: linear-gradient(135deg, transparent 49%, var(--amber) 49% 61%, transparent 61%),
+                linear-gradient(135deg, transparent 69%, var(--orange) 69% 81%, transparent 81%);
+  }
+  .reasons-head h2 { font-size: clamp(30px, 3.6vw, 44px); max-width: 16ch; }
+  .reasons-grid { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 0; }
+  @media (min-width: 720px) { .reasons-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1040px) { .reasons-grid { grid-template-columns: repeat(4, 1fr); } }
+  .reasons-grid li { padding: 28px 28px 28px 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+  @media (min-width: 1040px) {
+    .reasons-grid li { padding: 32px 28px 8px; border-top: 0; border-left: 1px solid rgba(255, 255, 255, 0.14); }
+    .reasons-grid li:first-child { padding-left: 0; border-left: 0; }
+  }
+  .reason-num { display: block; font: 500 14px/1 var(--font-head); color: var(--orange); letter-spacing: 0.06em; margin-bottom: 18px; }
+  .reasons-grid h3 { font-size: 22px; }
+  .reasons-grid p { margin-top: 10px; font-size: 15px; color: #b9b2a7; max-width: 30ch; }
+
   /* ---------- Kaip dirbame ---------- */
   .steps { list-style: none; margin: 0; padding: 0; display: grid; }
   @media (min-width: 760px) { .steps { grid-template-columns: repeat(2, 1fr); gap: 0 32px; } }
@@ -538,6 +563,17 @@
       -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
     }
     .svc-card:active { background: var(--bg-alt-2); }
+
+    .svc-points { display: none; }
+
+    /* Kodėl Farmveta */
+    .reasons { padding: 64px 0 48px; }
+    .reasons-head h2 { font-size: 30px; }
+    .reasons-grid { margin-top: 28px; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+    .reasons-grid li { padding: 20px 0; }
+    .reason-num { margin-bottom: 10px; font-size: 13px; }
+    .reasons-grid h3 { font-size: 18px; }
+    .reasons-grid p { margin-top: 6px; font-size: 14px; line-height: 1.5; }
 
     /* Apie */
     .about2-text { padding: 64px 16px 48px; }

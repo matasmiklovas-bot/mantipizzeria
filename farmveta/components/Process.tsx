@@ -10,7 +10,7 @@ export default function Process() {
       <div className="wrap">
         <Reveal as="header" className="section-head split">
           <h2>Kaip dirbame</h2>
-          <p>Aiškus procesas nuo pirmo skambučio iki garantijos – žinote kainą, terminus ir kas vyksta objekte.</p>
+          <p>Nuo skambučio iki baigto stogo – keturi aiškūs žingsniai. Visada žinote, kas vyksta ir kada.</p>
         </Reveal>
         <ol className="steps">
           {steps.map((s, i) => (

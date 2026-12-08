@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Stats from "@/components/Stats";
 import Process from "@/components/Process";
+import Reasons from "@/components/Reasons";
 import Projects from "@/components/Projects";
 import CTA from "@/components/CTA";
 import Contact from "@/components/Contact";
@@ -16,6 +17,7 @@ export default function Home() {
       <main id="turinys">
         <Hero />
         <Services />
+        <Reasons />
         <Stats />
         <Process />
         <Projects />
