@@ -35,12 +35,9 @@ export default function MobileBar() {
   }, []);
   return (
     <div className={`mbar${show ? " show" : ""}`} role="region" aria-label="Greiti veiksmai" aria-hidden={!show}>
-      <a className="btn btn-dark" href={site.phoneHref} tabIndex={show ? 0 : -1}>
+      <a className="btn btn-primary" href={site.phoneHref} tabIndex={show ? 0 : -1}>
         <PhoneIcon />
-        Skambinti
-      </a>
-      <a className="btn btn-primary" href="#uzklausa" tabIndex={show ? 0 : -1}>
-        Gauti pasiūlymą
+        Skambinti {site.phone}
       </a>
     </div>
   );

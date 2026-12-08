@@ -478,7 +478,7 @@
 
     /* Apatinė veiksmų juosta */
     .mbar {
-      display: grid; grid-template-columns: 1fr 1.35fr; gap: 8px;
+      display: grid; grid-template-columns: 1fr; gap: 8px;
       position: fixed; z-index: 60; left: 0; right: 0; bottom: 0;
       padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
       background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -486,7 +486,7 @@
       transform: translateY(110%); transition: transform 320ms var(--rise);
     }
     .mbar.show { transform: none; }
-    .mbar .btn { justify-content: center; padding: 15px 12px; font-size: 15px; }
+    .mbar .btn { justify-content: center; padding: 16px 12px; font-size: 16px; }
 
     /* Meniu juosta: kompaktiška, be dubliuojančio skambinimo mygtuko */
     .site-header { top: 8px; padding: 0 10px; }

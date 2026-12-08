@@ -22,18 +22,15 @@ export default function Hero() {
             Stogų dengimas, renovacija, skardinimo darbai ir lietaus nuvedimo sistemos visoje Vakarų Lietuvoje.
           </p>
           <div className="hero-actions">
-            <a className="btn btn-primary btn-lg" href="#uzklausa">
-              Nemokama apžiūra ir sąmata
-            </a>
-            <a className="btn btn-glass btn-lg" href={site.phoneHref}>
+            <a className="btn btn-primary btn-lg btn-call" href={site.phoneHref}>
               <PhoneIcon />
               {site.phone}
             </a>
           </div>
           <ul className="hero-trust" aria-label="Privalumai">
-            <li>Nemokama apžiūra</li>
             <li>Aiški sąmata su terminais</li>
             <li>Garantija darbams</li>
+            <li>Visa Vakarų Lietuva</li>
           </ul>
         </div>
         <div className="hero-cards">
@@ -48,7 +45,7 @@ export default function Hero() {
             </ul>
           </nav>
           <div className="hcard hcard-accent">
-            <h2>Užklausa</h2>
+            <h2>Susisiekite</h2>
             <ul className="arrow-list">
               <li>
                 <a href={site.phoneHref}>{site.phone}</a>
@@ -57,7 +54,9 @@ export default function Hero() {
                 <a href={`mailto:${site.email}`}>{site.email}</a>
               </li>
               <li>
-                <a href="#uzklausa">Užklausos forma</a>
+                <a href={site.mapsLink} target="_blank" rel="noopener noreferrer">
+                  {site.address.street}, {site.address.city}
+                </a>
               </li>
             </ul>
           </div>

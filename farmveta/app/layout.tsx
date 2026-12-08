@@ -20,7 +20,7 @@ const interTight = Inter_Tight({
 
 const title = "Farmveta – stogų dengimas Gargžduose ir Klaipėdos rajone";
 const description =
-  "UAB „Farmveta“ – stogų dengimas, renovacija, skardinimo darbai ir lietaus nuvedimo sistemos Gargžduose, Klaipėdoje ir visoje Vakarų Lietuvoje. Nemokama apžiūra ir sąmata.";
+  "UAB „Farmveta“ – stogų dengimas, renovacija, skardinimo darbai ir lietaus nuvedimo sistemos Gargžduose, Klaipėdoje ir visoje Vakarų Lietuvoje. Skambinkite +370 698 10615.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

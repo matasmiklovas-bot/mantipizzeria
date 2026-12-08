@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { projects } from "@/lib/site";
+import { projects, site } from "@/lib/site";
 import Reveal from "./Reveal";
 import RailDots from "./RailDots";
 
@@ -11,8 +11,8 @@ export default function Projects() {
           <h2>Projektai</h2>
           <div>
             <p>Dalis mūsų atliktų stogų Gargžduose, Klaipėdoje ir kituose Vakarų Lietuvos miestuose.</p>
-            <a className="more" href="#uzklausa">
-              Užsakyti panašų stogą
+            <a className="more" href={site.phoneHref}>
+              Skambinti {site.phone}
             </a>
           </div>
         </Reveal>

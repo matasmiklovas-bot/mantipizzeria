@@ -109,10 +109,7 @@ export default function Header() {
           ))}
         </div>
         <div className="mnav-cta">
-          <a className="btn btn-primary btn-lg" href="#uzklausa" onClick={close}>
-            Nemokama apžiūra ir sąmata
-          </a>
-          <a className="btn btn-glass btn-lg" href={site.phoneHref} onClick={close}>
+          <a className="btn btn-primary btn-lg" href={site.phoneHref} onClick={close}>
             <PhoneIcon />
             {site.phone}
           </a>
