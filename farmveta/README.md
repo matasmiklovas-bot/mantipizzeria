@@ -13,6 +13,9 @@ npm run build && npm start
 
 ## Deploy į Vercel
 
+Vercel projektas: `farmveta`. **Root Directory** turi būti `farmveta` (Settings → Build and Deployment). Produkcijos šaka: `claude/farmveta`.
+
+
 1. Įkelkite projektą į GitHub repozitoriją.
 2. Vercel → **Add New Project** → pasirinkite repozitoriją (nustatymai pagal nutylėjimą).
 3. Environment Variables (neprivaloma):
