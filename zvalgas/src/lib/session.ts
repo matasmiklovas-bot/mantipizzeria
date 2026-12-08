@@ -1,5 +1,5 @@
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
-import { getUser, getWorkspace, isOwner, MAIN_WS, type User } from "./store";
+import { getUser, getWorkspace, isOwner, platformAdminId, type User } from "./store";
 
 export const SESSION_COOKIE = "cl_session";
 export const SESSION_DAYS = 30;
@@ -48,7 +48,8 @@ export async function me(request: Request): Promise<Me | null> {
   if (!u || !allowed(u.email)) return null;
   const w = await getWorkspace(u.ws);
   const owner = await isOwner(u, w);
-  return { ...u, owner, admin: owner && u.ws === MAIN_WS, wsName: w?.name || "" };
+  const admin = (await platformAdminId()) === u.id;
+  return { ...u, owner, admin, wsName: w?.name || "" };
 }
 
 export const JOIN_COOKIE = "cl_join";

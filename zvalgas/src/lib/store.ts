@@ -249,3 +249,68 @@ export async function setSecret(k: string, v: string | null) {
   if (v === null) await sql`delete from cl_secrets where k = ${k}`;
   else await sql`insert into cl_secrets (k, v) values (${k}, ${v}) on conflict (k) do update set v = excluded.v, updated_at = now()`;
 }
+
+/* ----- platform admin ----- */
+/**
+ * Who runs the platform: the recorded owner of "main"; else OWNER_EMAIL / OWNER_USERNAME or the first person in "main";
+ * and if nobody is in "main" at all, the oldest account on the platform.
+ */
+export async function platformAdminId(): Promise<string> {
+  const w = await getWorkspace(MAIN_WS);
+  if (w?.owner) return w.owner;
+  const sql = await db();
+  const email = (process.env.OWNER_EMAIL || "").trim().toLowerCase();
+  if (email) {
+    const [r] = await sql`select id from cl_users where lower(email) = ${email} order by created_at asc limit 1`;
+    if (r) return String(r.id);
+  }
+  const uname = (process.env.OWNER_USERNAME || "").trim().toLowerCase();
+  if (uname) return `u_${uname}`;
+  const [m] = await sql`select id from cl_users where ws = ${MAIN_WS} order by created_at asc, id asc limit 1`;
+  if (m) return String(m.id);
+  const [any] = await sql`select id from cl_users order by created_at asc, id asc limit 1`;
+  return any ? String(any.id) : "";
+}
+export type AdminUser = { id: string; username: string; name: string; email: string; ws: string; wsName: string; created: string; seen: string };
+
+/** Every account on the platform, oldest first. Only for the owner of "main". */
+export async function allUsers(): Promise<AdminUser[]> {
+  const sql = await db();
+  const rows = await sql`select u.id, u.username, u.name, u.email, u.ws, coalesce(w.name, '') as ws_name, u.created_at, u.last_seen
+    from cl_users u left join cl_workspaces w on w.id = u.ws order by u.created_at asc, u.id asc`;
+  return rows.map((r) => ({
+    id: String(r.id),
+    username: r.username ? String(r.username) : "",
+    name: String(r.name || ""),
+    email: String(r.email || ""),
+    ws: String(r.ws || MAIN_WS),
+    wsName: String(r.ws_name || ""),
+    created: new Date(r.created_at as string).toISOString(),
+    seen: new Date(r.last_seen as string).toISOString(),
+  }));
+}
+
+/**
+ * Deletes accounts. A team left with nobody in it is deleted with its data (nobody can reach it any more).
+ * "main" is never deleted, and the admin is recorded as its owner so ownership cannot move to someone else.
+ */
+export async function deleteUsers(ids: string[], adminId: string): Promise<{ users: number; teams: number }> {
+  const list = ids.filter((id) => id && id !== adminId);
+  if (!list.length) return { users: 0, teams: 0 };
+  const sql = await db();
+  return sql.begin(async (tx) => {
+    await tx`update cl_workspaces set owner = ${adminId} where id = ${MAIN_WS} and owner = ''`;
+    const gone = await tx`delete from cl_users where id = any(${list}) returning ws`;
+    const wss = [...new Set(gone.map((r) => String(r.ws)))].filter((w) => w !== MAIN_WS);
+    let teams = 0;
+    for (const w of wss) {
+      const [left] = await tx`select count(*)::int as n from cl_users where ws = ${w}`;
+      if (Number(left.n) > 0) continue;
+      await tx`delete from cl_docs where ws = ${w}`;
+      await tx`delete from cl_versions where ws = ${w}`;
+      await tx`delete from cl_workspaces where id = ${w}`;
+      teams++;
+    }
+    return { users: gone.length, teams };
+  });
+}
