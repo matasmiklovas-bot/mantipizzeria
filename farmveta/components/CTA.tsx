@@ -5,7 +5,7 @@ export default function CTA() {
   return (
     <section className="cta" aria-label="Užklausa">
       <div className="wrap cta-inner">
-        <p className="cta-title">Paskambinkite – aptarsime jūsų stogą, kainą ir terminus.</p>
+        <p className="cta-title">Reikia stogo? Paskambinkite – pasakysime kainą ir terminus.</p>
         <div className="actions">
           <a className="btn btn-dark btn-lg" href={site.phoneHref}>
             <PhoneIcon />

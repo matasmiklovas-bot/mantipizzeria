@@ -51,7 +51,7 @@ export default function ContactForm() {
     <form className="form cform cut h-full" id="uzklausa" onSubmit={onSubmit} noValidate>
       <div className="cform-head">
         <h3>Užklausa</h3>
-        <p>Aprašykite stogą ir darbus – pateiksime kainą ir terminus.</p>
+        <p>Aprašykite stogą – susisieksime.</p>
       </div>
       <div className="field-row">
         <label className="field">

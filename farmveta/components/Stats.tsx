@@ -10,9 +10,9 @@ export default function Stats() {
       <Reveal className="about2-text">
         <h2>Apie įmonę</h2>
         <p>
-          UAB „Farmveta“ – stogų dengimo įmonė iš Gargždų. Dirbame Klaipėdoje, Kretingoje, Palangoje, Plungėje ir aplinkiniuose rajonuose.
+          UAB „Farmveta“ – stogų dengimo įmonė Gargžduose.
         </p>
-        <p>Visus stogo darbus atliekame patys: nuo konstrukcijų ir dangos iki skardinimo bei latakų. Vienas rangovas – viena atsakomybė.</p>
+        <p>Visus darbus atliekame patys.</p>
         <dl className="about-nums">
           <div>
             <dt>Darbuotojai</dt>

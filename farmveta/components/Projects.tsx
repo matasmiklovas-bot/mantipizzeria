@@ -10,7 +10,7 @@ export default function Projects() {
         <Reveal as="header" className="section-head split">
           <h2>Projektai</h2>
           <div>
-            <p>Dalis mūsų atliktų stogų Gargžduose, Klaipėdoje ir kituose Vakarų Lietuvos miestuose.</p>
+            <p>Stogai Gargžduose, Klaipėdoje ir regione.</p>
             <a className="more" href={site.phoneHref}>
               Skambinti {site.phone}
             </a>

@@ -8,7 +8,7 @@ export default function Services() {
       <div className="wrap">
         <Reveal as="header" className="section-head split">
           <h2>Paslaugos</h2>
-          <p>Keturios kryptys – viena komanda. Galime atlikti vieną darbą arba visą stogą nuo pagrindo iki latakų.</p>
+          <p>Nuo dangos iki latakų – viena komanda.</p>
         </Reveal>
         <div className="svc-grid">
           {services.map((s, i) => (
@@ -21,12 +21,6 @@ export default function Services() {
                   <span className="num">{String(i + 1).padStart(2, "0")}</span>
                 </div>
                 <h3>{s.title}</h3>
-                <p className="svc-long">{s.text}</p>
-                <ul className="svc-points">
-                  {s.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
                 <p className="svc-short">{s.short}</p>
                 <span className="more">Skambinti</span>
               </a>

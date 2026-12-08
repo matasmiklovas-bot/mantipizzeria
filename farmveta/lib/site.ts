@@ -34,49 +34,25 @@ export const nav = [
 
 export type ServiceIcon = "roof" | "renovation" | "flashing" | "gutter";
 
-export const services: { title: string; short: string; text: string; points: string[]; icon: ServiceIcon }[] = [
-  {
-    title: "Stogų dengimas",
-    short: "Čerpės, skarda, bituminės dangos",
-    text: "Naujo stogo įrengimas nuo grebėstų iki kraigo.",
-    points: ["Čerpių, skardos ir bituminės dangos", "Grebėstai, plėvelės, vėdinimas", "Kraigas, slėniai, sandūros"],
-    icon: "roof",
-  },
-  {
-    title: "Stogų renovacija",
-    short: "Dangos keitimas ir šiltinimas",
-    text: "Seną stogą pakeičiame nauju be netikėtumų sąmatoje.",
-    points: ["Senos dangos demontavimas", "Šiltinimas ir garo izoliacija", "Konstrukcijų patikra ir sutvirtinimas"],
-    icon: "renovation",
-  },
-  {
-    title: "Skardinimo darbai",
-    short: "Kraigai, vėjalentės, parapetai",
-    text: "Skardos detales lenkiame pagal jūsų stogo matmenis.",
-    points: ["Kraigai, vėjalentės, karnizai", "Parapetai ir palangės", "Kaminų apskardinimas"],
-    icon: "flashing",
-  },
-  {
-    title: "Lietaus nuvedimo sistemos",
-    short: "Latakai ir lietvamzdžiai",
-    text: "Vanduo nuo stogo nubėga ten, kur reikia, o ne ant fasado.",
-    points: ["Latakai ir lietvamzdžiai", "Laikikliai, kampai, sujungimai", "Esamų sistemų remontas"],
-    icon: "gutter",
-  },
+export const services: { title: string; short: string; icon: ServiceIcon }[] = [
+  { title: "Stogų dengimas", short: "Čerpės, skarda, bituminė danga.", icon: "roof" },
+  { title: "Stogų renovacija", short: "Dangos keitimas ir šiltinimas.", icon: "renovation" },
+  { title: "Skardinimo darbai", short: "Kraigai, vėjalentės, parapetai.", icon: "flashing" },
+  { title: "Lietaus nuvedimo sistemos", short: "Latakai ir lietvamzdžiai.", icon: "gutter" },
 ];
 
 export const steps = [
-  { title: "Skambutis", text: "Paskambinate ir papasakojate apie stogą – sutariame laiką apžiūrai." },
-  { title: "Apžiūra ir sąmata", text: "Atvažiuojame, išmatuojame stogą ir pateikiame sąmatą su darbų terminais." },
-  { title: "Darbai", text: "Dirba mūsų pačių komanda. Darbus atliekame sutartu laiku ir paliekame tvarką." },
-  { title: "Garantija", text: "Atliktiems darbams suteikiame garantiją ir liekame pasiekiami po darbų." },
+  { title: "Skambutis", text: "Aptariame stogą telefonu." },
+  { title: "Apžiūra", text: "Išmatuojame ir pateikiame sąmatą." },
+  { title: "Darbai", text: "Dirba mūsų komanda, sutartu laiku." },
+  { title: "Garantija", text: "Atsakome ir po darbų." },
 ];
 
 export const reasons = [
-  { title: "Sava komanda", text: "Visus darbus – nuo konstrukcijų iki latakų – atliekame patys, be subrangovų." },
-  { title: "Aiški sąmata", text: "Prieš pradedant darbus žinote kainą ir terminus." },
-  { title: "Garantija", text: "Už atliktus darbus atsakome ir po jų – skambinkite tuo pačiu numeriu." },
-  { title: "Vietiniai", text: "Esame Gargžduose ir dirbame visoje Vakarų Lietuvoje." },
+  { title: "Sava komanda", text: "Be subrangovų." },
+  { title: "Aiški sąmata", text: "Kaina ir terminai iš anksto." },
+  { title: "Garantija", text: "Atsakome ir po darbų." },
+  { title: "Vietiniai", text: "Gargždai ir visa Vakarų Lietuva." },
 ];
 
 // Nuotraukos – /public/img (Unsplash licencija). Pakeiskite tikromis projektų nuotraukomis.
@@ -91,42 +67,42 @@ export const projects = [
     title: "Gyvenamojo namo stogas",
     location: "Gargždai",
     meta: "Gargždai · Skardinė danga",
-    text: "Stačiasiūlė skardinė danga, skardinimo darbai ir lietaus nuvedimo sistema.",
+    text: "Stačiasiūlė skarda ir latakai.",
     src: "/img/projektas-1.jpg",
   },
   {
     title: "Čerpių stogo renovacija",
     location: "Klaipėda",
     meta: "Klaipėda · Renovacija",
-    text: "Senos dangos demontavimas, papildomas šiltinimas ir nauja keraminių čerpių danga.",
+    text: "Nauja keraminių čerpių danga.",
     src: "/img/projektas-2.jpg",
   },
   {
     title: "Šlaitinis kotedžo stogas",
     location: "Palanga",
     meta: "Palanga · Naujas stogas",
-    text: "Sudėtingos formos stogas su stoglangiais ir frontonų skardinimu.",
+    text: "Sudėtingas stogas su stoglangiais.",
     src: "/img/projektas-3.jpg",
   },
   {
     title: "Sodybos stogas",
     location: "Plungė",
     meta: "Plungė · Bituminė danga",
-    text: "Bituminių čerpelių danga, kraigo ventiliacija ir vėjalenčių apdaila.",
+    text: "Bituminės čerpelės ir vėjalentės.",
     src: "/img/projektas-4.jpg",
   },
   {
     title: "Namo stogo dengimas",
     location: "Kretinga",
     meta: "Kretinga · Čerpių danga",
-    text: "Molio čerpių danga, kaminų apskardinimas ir latakų sistema.",
+    text: "Molio čerpės ir kaminų skarda.",
     src: "/img/projektas-5.jpg",
   },
   {
     title: "Skardinis sodo namelio stogas",
     location: "Klaipėdos r.",
     meta: "Klaipėdos r. · Skardinimas",
-    text: "Lengva skardinė danga su paslėptomis tvirtinimo detalėmis.",
+    text: "Skardinė danga, paslėptas tvirtinimas.",
     src: "/img/projektas-6.jpg",
   },
 ];

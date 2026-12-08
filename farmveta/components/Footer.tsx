@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="wrap footer-grid">
         <div className="footer-brand">
           <Logo size="lg" />
-          <p>Stogų dengimas, renovacija, skardinimo darbai ir lietaus nuvedimo sistemos. Gargždai, Vakarų Lietuva.</p>
+          <p>Stogų dengimas Gargžduose ir Vakarų Lietuvoje.</p>
         </div>
         <div className="footer-services">
           <h3>Paslaugos</h3>

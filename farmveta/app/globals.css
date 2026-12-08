@@ -298,7 +298,7 @@
   @media (min-width: 1040px) {
     .svc-grid { display: flex; gap: 16px; }
     .svc-item { flex: 1 1 0; min-width: 0; transition: flex-grow 450ms var(--rise); }
-    .svc-card { min-height: 300px; }
+    .svc-card { min-height: 260px; }
     .svc-item:first-child { flex-grow: 2; }
     .svc-grid:hover .svc-item, .svc-grid:focus-within .svc-item { flex-grow: 1; }
     .svc-grid .svc-item:hover, .svc-grid .svc-item:focus-within { flex-grow: 2; }
@@ -366,7 +366,7 @@
   .hero-trust { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; font-size: 14px; color: rgba(255, 255, 255, 0.85); }
   .hero-trust li { display: inline-flex; align-items: center; gap: 8px; }
   .hero-trust li::before { content: ""; width: 16px; height: 16px; flex: none; border-radius: 50%; background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%231f1b17' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
-  .svc-short { display: none; }
+  .svc-short { margin: 0; color: var(--muted); font-size: 15px; }
 
   /* ---------- Telefono juosta ---------- */
   .mbar { display: none; }

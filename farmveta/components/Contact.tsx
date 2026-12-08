@@ -9,7 +9,7 @@ export default function Contact() {
       <div className="wrap">
         <Reveal as="header" className="section-head split">
           <h2>Kontaktai</h2>
-          <p>Skambinkite darbo dienomis, {site.hours} – aptarsime jūsų stogą telefonu.</p>
+          <p>Skambinkite {site.hours}.</p>
         </Reveal>
         <div className="contact-layout">
           <Reveal className="cinfo cut">
