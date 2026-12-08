@@ -84,7 +84,7 @@ export default function ContactForm() {
       </label>
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="form-foot">
-        <button className="btn btn-primary" type="submit" disabled={status === "sending"}>
+        <button className="btn btn-primary btn-submit" type="submit" disabled={status === "sending"}>
           {status === "sending" ? "Siunčiama…" : "Siųsti užklausą"}
         </button>
         <small role="status" aria-live="polite">

@@ -21,7 +21,8 @@ export default function Services() {
                   <span className="num">{String(i + 1).padStart(2, "0")}</span>
                 </div>
                 <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                <p className="svc-long">{s.text}</p>
+                <p className="svc-short">{s.short}</p>
                 <span className="more">Gauti pasiūlymą</span>
               </a>
             </Reveal>

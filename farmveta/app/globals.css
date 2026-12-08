@@ -315,6 +315,82 @@
   .project-meta { margin-top: 6px; font-size: 13px; color: var(--orange-ink); font-weight: 500; }
   .project-text { margin-top: 10px; font-size: 15px; color: var(--muted); }
 
+
+  /* ---------- Hero veiksmai ---------- */
+  .btn-lg { padding: 17px 24px; font-size: 16px; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn-glass { background: rgba(255, 255, 255, 0.12); color: #fff; border-color: rgba(255, 255, 255, 0.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .btn-glass:hover { background: rgba(255, 255, 255, 0.2); }
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+  .hero-trust { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; font-size: 14px; color: rgba(255, 255, 255, 0.85); }
+  .hero-trust li { display: inline-flex; align-items: center; gap: 8px; }
+  .hero-trust li::before { content: ""; width: 16px; height: 16px; flex: none; border-radius: 50%; background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%231f1b17' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+  .svc-short { display: none; }
+
+  /* ---------- Telefono juosta ---------- */
+  .mbar { display: none; }
+
+  /* ---------- Telefonas ---------- */
+  @media (max-width: 719px) {
+    body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .mbar {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px;
+      position: fixed; z-index: 60; left: 0; right: 0; bottom: 0;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(247, 244, 239, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(31, 27, 23, 0.1);
+      transform: translateY(110%); transition: transform 320ms var(--rise);
+    }
+    .mbar.show { transform: none; }
+    .mbar .btn { justify-content: center; padding: 15px 12px; }
+
+    /* Hero: tekstas kairėje, tamsesnis fonas, aiškūs mygtukai; dubliuojančios kortelės paslepiamos */
+    .hero::after { background: linear-gradient(180deg, rgba(20, 17, 14, 0.55) 0%, rgba(20, 17, 14, 0.45) 40%, rgba(20, 17, 14, 0.88) 100%); }
+    .hero .hero-bg { object-position: 60% 50%; }
+    .hero-inner { min-height: 100svh; grid-template-rows: 1fr; padding-top: 112px; padding-bottom: 40px; gap: 0; }
+    .hero-text { text-align: left; align-self: end; }
+    .hero h1 { margin: 14px 0 0; font-size: clamp(36px, 10vw, 42px); max-width: 13ch; }
+    .hero-lead { margin: 16px 0 0; font-size: 16px; }
+    .hero-actions { justify-content: stretch; margin-top: 28px; }
+    .hero-actions .btn { flex: 1 1 100%; justify-content: center; }
+    .hero-trust { justify-content: flex-start; gap: 8px 16px; font-size: 13px; }
+    .hero-cards { display: none; }
+
+    .section { padding: 64px 0; }
+    .section-head { margin-bottom: 28px; }
+    .section-head.split p { font-size: 16px; }
+
+    /* Paslaugos: kompaktiškas 2x2 tinklelis */
+    .svc-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .svc-card { --c: 14px; padding: 18px 16px; gap: 8px; }
+    .svc-card .num, .svc-long, .svc-card .more { display: none; }
+    .svc-short { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .service-top { margin-bottom: 4px; }
+    .icon { width: 44px; height: 44px; }
+    .icon svg { width: 22px; height: 22px; }
+    .svc-card h3 { font-size: 17px; line-height: 1.2; }
+
+    /* Kaip dirbame: numeris kairėje, tekstas dešinėje */
+    .steps li { display: grid; grid-template-columns: 52px 1fr; column-gap: 12px; padding: 20px 0; }
+    .step-num { grid-row: span 2; font-size: 30px; margin: 0; color: var(--orange-ink); }
+    .steps h3 { font-size: 18px; }
+    .steps p { margin-top: 4px; }
+
+    /* Projektai: braukiama karuselė */
+    .projects {
+      display: grid; grid-auto-flow: column; grid-auto-columns: 82%; grid-template-columns: none; gap: 12px;
+      overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+      margin: 0 -16px; padding: 0 16px 8px; scroll-padding: 0 16px; scrollbar-width: none;
+    }
+    .projects::-webkit-scrollbar { display: none; }
+    .projects > * { scroll-snap-align: start; }
+    .project-media { aspect-ratio: 4 / 3; }
+    .project h3 { font-size: 18px; }
+    .project-text { font-size: 14px; }
+
+    .btn-submit { width: 100%; justify-content: center; padding: 17px 22px; }
+  }
+
   /* ---------- Apie ---------- */
   .about2 { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--bg-alt); }
   .about2-text { min-width: 0; padding: 72px 16px; align-self: center; }
