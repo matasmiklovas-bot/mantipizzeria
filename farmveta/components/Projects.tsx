@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { projects } from "@/lib/site";
 import Reveal from "./Reveal";
+import RailDots from "./RailDots";
 
 export default function Projects() {
   return (
@@ -15,7 +16,7 @@ export default function Projects() {
             </a>
           </div>
         </Reveal>
-        <div className="projects">
+        <div className="projects" id="projektu-juosta">
           {projects.map((p, i) => (
             <Reveal key={p.src} delay={(i % 3) * 0.08}>
               <article className="project">
@@ -37,6 +38,7 @@ export default function Projects() {
             </Reveal>
           ))}
         </div>
+        <RailDots target="projektu-juosta" count={projects.length} />
       </div>
     </section>
   );

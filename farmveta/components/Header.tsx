@@ -16,6 +16,12 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Atidarius meniu telefone – puslapis po juo neslenka
+  useEffect(() => {
+    document.documentElement.classList.toggle("menu-open", open);
+    return () => document.documentElement.classList.remove("menu-open");
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -93,25 +99,27 @@ export default function Header() {
         </button>
       </div>
 
+      <div className="mnav-backdrop" hidden={!open} onClick={close} aria-hidden="true" />
       <nav className="mnav" id="mnav" aria-label="Mobilioji navigacija" hidden={!open}>
-        <a href={first.href} className="has-sub" onClick={close}>
-          {first.label}
-        </a>
-        <div className="mnav-sub">
-          {services.map((s) => (
-            <a key={s.title} href="#paslaugos" onClick={close}>
-              {s.title}
+        <div className="mnav-links">
+          {nav.map((item) => (
+            <a key={item.href} href={item.href} onClick={close}>
+              {item.label}
             </a>
           ))}
         </div>
-        {rest.map((item) => (
-          <a key={item.href} href={item.href} onClick={close}>
-            {item.label}
+        <div className="mnav-cta">
+          <a className="btn btn-primary btn-lg" href="#uzklausa" onClick={close}>
+            Nemokama apžiūra ir sąmata
           </a>
-        ))}
-        <a className="mnav-phone" href={site.phoneHref} onClick={close}>
-          {site.phone}
-        </a>
+          <a className="btn btn-glass btn-lg" href={site.phoneHref} onClick={close}>
+            <PhoneIcon />
+            {site.phone}
+          </a>
+        </div>
+        <p className="mnav-meta">
+          {site.hours} · {site.address.city}
+        </p>
       </nav>
     </header>
   );

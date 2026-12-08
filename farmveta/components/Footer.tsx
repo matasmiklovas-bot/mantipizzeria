@@ -9,7 +9,7 @@ export default function Footer() {
           <Logo size="lg" />
           <p>Stogų dengimas, renovacija, skardinimo darbai ir lietaus nuvedimo sistemos. Gargždai, Vakarų Lietuva.</p>
         </div>
-        <div>
+        <div className="footer-services">
           <h3>Paslaugos</h3>
           <ul>
             {services.map((s) => (
@@ -19,7 +19,7 @@ export default function Footer() {
             ))}
           </ul>
         </div>
-        <div>
+        <div className="footer-company">
           <h3>Įmonė</h3>
           <ul>
             {nav.slice(1).map((n) => (
@@ -29,7 +29,7 @@ export default function Footer() {
             ))}
           </ul>
         </div>
-        <div>
+        <div className="footer-contacts">
           <h3>Kontaktai</h3>
           <ul>
             <li>
@@ -54,7 +54,8 @@ export default function Footer() {
         </nav>
         <div className="footer-bottom">
           <span>
-            © 2026 {site.name} · Įm. kodas {site.companyCode}
+            © {new Date().getFullYear()} {site.name}
+            {/^0+$/.test(site.companyCode) ? null : <> · Įm. kodas {site.companyCode}</>}
           </span>
           <a href="#">↑ Į viršų</a>
         </div>
